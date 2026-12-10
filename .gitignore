@@ -1,0 +1,3 @@
+__pycache__/
+# Retired synthetic moos; sounds/make-sounds.py makes them again.
+sounds/moo-*.mp3

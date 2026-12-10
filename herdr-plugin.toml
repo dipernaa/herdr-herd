@@ -1,0 +1,57 @@
+# herd: your Herdr agents as a herd of cows. Setup and config.toml lines are in README.md.
+#   pasture.py      the pasture popup: every agent as a cow in an ASCII meadow
+#   herd-labels.py  pastoral status text ("grazing", "stuck in the mud!") under each
+#                   agent's real name, picked up on its first status change
+#   herd-status.py  the herd census for tab_bar_right
+#   flying-cow.py   when an agent finishes in a background workspace (the moment Herdr
+#                   moos), a 1-in-250 chance that a cow flies across the screen
+#   herd-setup.py   keeps ~/.config/herdr/plugins/config/herd/current pointed here, so
+#                   config.toml can reach the sounds and census at fixed paths
+id = "herd"
+name = "herd"
+version = "0.3.0"
+description = "Your agents as a herd of cows: a pasture popup, pastoral statuses, a herd census, real moos, and a 1-in-250 flying cow."
+min_herdr_version = "0.9.5"
+platforms = ["macos"]
+
+[[startup]]
+command = ["python3", "herd-setup.py"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["python3", "herd-labels.py"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["python3", "flying-cow.py", "event"]
+
+[[panes]]
+id = "pasture"
+title = "Pasture"
+placement = "popup"
+width = "92%"
+height = "88%"
+command = ["python3", "pasture.py"]
+
+[[panes]]
+id = "flying-cow"
+title = "Moo"
+placement = "popup"
+width = "100%"
+height = 11
+command = ["python3", "flying-cow.py", "fly"]
+
+[[actions]]
+id = "pasture"
+title = "Visit the pasture"
+command = ["python3", "pasture.py", "--open"]
+
+[[actions]]
+id = "fly"
+title = "Fly a cow across the screen"
+command = ["python3", "flying-cow.py", "launch"]
+
+[[actions]]
+id = "setup"
+title = "Point config.toml's herd paths at this install"
+command = ["python3", "herd-setup.py"]
