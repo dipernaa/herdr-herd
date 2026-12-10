@@ -20,7 +20,7 @@ Needs macOS, Herdr 0.9.5 or later, and `python3` (the one that ships with macOS 
 ## Install
 
 ```sh
-herdr plugin install <owner>/herdr-herd
+herdr plugin install dipernaa/herdr-herd
 herdr plugin action invoke setup --plugin herd
 ```
 
@@ -28,7 +28,7 @@ The repo is private, so `install` clones it with your git credentials over HTTPS
 can't, run `gh auth setup-git` and try again, or clone it yourself and link it:
 
 ```sh
-git clone https://github.com/<owner>/herdr-herd.git ~/herdr-herd
+git clone https://github.com/dipernaa/herdr-herd.git ~/herdr-herd
 herdr plugin link ~/herdr-herd
 herdr plugin action invoke setup --plugin herd
 ```
