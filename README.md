@@ -91,3 +91,7 @@ The moo is "Cow moo #8" by spurioustransients
 high-passed at 100 Hz to cut wind rumble, and leveled to the cowbell (about -22 LUFS). The
 cowbell is synthesized from scratch by `sounds/make-sounds.py` (needs `lame`), which also
 makes three retired synthetic moos.
+
+## License
+
+MIT (see `LICENSE`). The moo recording is CC0, so it carries no conditions of its own.
