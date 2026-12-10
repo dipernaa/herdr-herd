@@ -24,15 +24,6 @@ herdr plugin install dipernaa/herdr-herd
 herdr plugin action invoke setup --plugin herd
 ```
 
-The repo is private, so `install` clones it with your git credentials over HTTPS. If it
-can't, run `gh auth setup-git` and try again, or clone it yourself and link it:
-
-```sh
-git clone https://github.com/dipernaa/herdr-herd.git ~/herdr-herd
-herdr plugin link ~/herdr-herd
-herdr plugin action invoke setup --plugin herd
-```
-
 `setup` points `~/.config/herdr/plugins/config/herd/current` at the plugin, so the config
 below has fixed paths no matter where Herdr keeps the install. Herdr re-runs it every time
 it starts; run it yourself after `herdr plugin update`.
